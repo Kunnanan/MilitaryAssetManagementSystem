@@ -1,13 +1,15 @@
+
 databases:
   - name: fieldline-db
-    plan: basic-256mb
+    plan: free
     databaseName: fieldline
     user: fieldline
+
 services:
   - type: web
     name: fieldline-api
     runtime: python
-    plan: starter
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
