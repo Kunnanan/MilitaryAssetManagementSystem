@@ -1,0 +1,25 @@
+databases:
+  - name: fieldline-db
+    plan: basic-256mb
+    databaseName: fieldline
+    user: fieldline
+services:
+  - type: web
+    name: fieldline-api
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fieldline-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://your-app.vercel.app
+      - key: SEED_DEMO
+        value: "true"
